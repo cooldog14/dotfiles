@@ -1,0 +1,41 @@
+! Monokai Xresources
+#define M_bg            #272822
+#define M_fg            #f8f8f2
+#define M_cursor        #f8f8f0
+#define M_black         #272822
+#define M_red           #f92672
+#define M_green         #a6e22e
+#define M_yellow        #f4bf75
+#define M_blue          #66d9ef
+#define M_magenta       #ae81ff
+#define M_cyan          #a1efe4
+#define M_white         #f8f8f2
+#define M_br_black      #75715e
+#define M_br_red        #f92672
+#define M_br_green      #a6e22e
+#define M_br_yellow     #f4bf75
+#define M_br_blue       #66d9ef
+#define M_br_magenta    #ae81ff
+#define M_br_cyan       #a1efe4
+#define M_br_white      #f9f8f5
+
+*background:            M_bg
+*foreground:            M_fg
+*cursorColor:           M_cursor
+
+*color0:                M_black
+*color1:                M_red
+*color2:                M_green
+*color3:                M_yellow
+*color4:                M_blue
+*color5:                M_magenta
+*color6:                M_cyan
+*color7:                M_white
+*color8:                M_br_black
+*color9:                M_br_red
+*color10:               M_br_green
+*color11:               M_br_yellow
+*color12:               M_br_blue
+*color13:               M_br_magenta
+*color14:               M_br_cyan
+*color15:               M_br_white

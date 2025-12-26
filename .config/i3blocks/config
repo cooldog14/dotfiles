@@ -1,0 +1,61 @@
+# i3blocks config file
+#
+# Please see man i3blocks for a complete reference!
+# The man page is also hosted at http://vivien.github.io/i3blocks
+#
+
+# Global properties
+#
+# The top properties below are applied to every block, but can be overridden.
+separator_block_width=15
+markup=none
+
+# Volume indicator
+[volume]
+label=VOL 
+instance=Master
+command=amixer get Master | grep -o "[0-9]*%" | head -1
+color=#6c71c4
+interval=once
+signal=10
+
+# Memory usage
+[memory]
+label=MEM 
+command=free -m | awk 'NR==2{printf "%.1fG", $3/1024}'
+color=#2aa198
+interval=30
+
+# Disk usage
+[disk]
+label=HOME
+command=df -h -P -l $HOME | awk '/\/.*/ { print $4; exit 0 }'
+color=#cb4b16
+interval=30
+
+[wifi]
+instance=wlp61s0
+label=WIFI
+command=nmcli -t -f active,ssid dev wifi | grep '^yes' | cut -d: -f2 || echo "No WiFi"
+color=#268bd2
+interval=10
+
+# CPU Temperature
+[temperature]
+label=TEMP
+command=sensors | grep -A 0 'Package' | awk '{print $4}' || echo "N/A"
+color=#d33682
+interval=10
+
+# Battery indicator
+[battery]
+label=BAT
+command=cat /sys/class/power_supply/BAT0/capacity | awk '{print $1"%"}'
+color=#b58900
+interval=30
+
+# Date Time
+[time]
+command=date '+%a %d %b %H:%M'
+interval=30
+# No color specified so it adapts to theme (Solarized Light/Dark)

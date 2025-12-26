@@ -1,0 +1,199 @@
+# set modifier
+set $super Mod4
+set $alt Mod1
+
+# Monokai Colors
+set $M_bg            #272822
+set $M_fg            #f8f8f2
+set $M_cursor        #f8f8f0
+set $M_selection_bg  #49483e
+set $M_selection_fg  #f8f8f2
+set $M_comment       #75715e
+set $M_red           #f92672
+set $M_green         #a6e22e
+set $M_yellow        #f4bf75
+set $M_blue          #66d9ef
+set $M_magenta       #ae81ff
+set $M_cyan          #a1efe4
+set $M_white         #f8f8f2
+set $M_bright_black  #75715e
+
+# Theme variables
+set $bg      #272822
+set $fg      #f8f8f2
+set $s_bg    #49483e
+set $s_fg    #f8f8f0
+set $status_fg #f8f8f2
+
+workspace_auto_back_and_forth yes
+
+# set font
+font pango:Ionicons 9, Poppins Regular 9
+
+# use mouse+$super to drag floating windows to their wanted position
+floating_modifier $super
+
+# autostart
+exec --no-startup-id hsetroot -fill ~/.wallpaper.png
+exec --no-startup-id picom --config ~/.config/picom/picom.conf &
+exec --no-startup-id xfce4-power-manager &
+exec --no-startup-id diodon &
+exec --no-startup-id xset b off
+# mount rclone WebDAV share
+exec --no-startup-id rclone mount --vfs-cache-mode writes --dir-cache-time 5s 0c202cb61541-dav: ~/Documents/copyparty/ &
+
+# start a terminal
+bindsym $super+Return exec st
+
+# start dmenu (a program launcher)
+bindsym $super+d exec i3-dmenu-desktop --dmenu="dmenu -i -b \
+-fn 'Poppins:size=9' -nb '$bg' -nf '$fg' \
+-sb '$s_bg' -sf '$s_fg'"
+
+# common apps keybinds
+bindsym Print exec scrot ~/Pictures/Cheese_%a-%d%b%y_%H.%M.png
+bindsym $super+Shift+Print exec --no-startup-id maim -s ~/Pictures/screenshot_$(date +%Y-%m-%d_%H-%M-%S).png
+bindsym $super+Escape exec i3lock -i ~/.lock.png -f
+bindsym $super+b exec qutebrowser 
+bindsym $super+e exec st nnn -e
+bindsym $super+w exec st vim
+bindsym $super+p exec st -T cmus -e cmus
+
+# change volume and brightness
+bindsym XF86AudioRaiseVolume exec amixer -q set Master 5%+ && pkill -RTMIN+10 i3blocks
+bindsym XF86AudioLowerVolume exec amixer -q set Master 5%- && pkill -RTMIN+10 i3blocks
+bindsym XF86AudioMute exec amixer set Master toggle && pkill -RTMIN+10 i3blocks
+bindsym XF86MonBrightnessUp exec brightnessctl set 5%+
+bindsym XF86MonBrightnessDown exec brightnessctl set 5%-
+
+# kill focused window
+bindsym $super+q kill
+
+# change focus
+bindsym $super+h focus left
+bindsym $super+j focus down
+bindsym $super+k focus up
+bindsym $super+l focus right
+
+# move focused window
+bindsym $super+Shift+h move left
+bindsym $super+Shift+j move down
+bindsym $super+Shift+k move up
+bindsym $super+Shift+l move right
+
+# split toggle horizontal/vertical
+bindsym $super+s split toggle
+
+# cycle through layouts
+bindsym $super+Tab layout toggle split tabbed stacking
+
+# clipboard manager
+bindsym $super+v exec diodon
+
+# enter fullscreen mode for the focused container
+bindsym $super+f fullscreen toggle
+
+# toggle tiling / floating
+bindsym $super+space floating toggle
+
+# toggle monitor setup
+# bindsym $super+p exec ~/.config/i3/toggle-monitor.sh
+
+# change focus between tiling / floating windows
+bindsym $super+Shift+space focus mode_toggle
+
+# workspace assignments to monitors
+workspace 1:I output eDP-1
+workspace 2:II output eDP-1
+workspace 3:III output eDP-1
+workspace 4:IV output HDMI-2
+workspace 5:V output HDMI-2
+workspace 6:VI output HDMI-2
+
+# switch to workspace
+bindsym $super+Control+Right workspace next
+bindsym $super+Control+Left workspace prev
+bindsym $super+1 workspace 1:I
+bindsym $super+2 workspace 2:II
+bindsym $super+3 workspace 3:III
+bindsym $super+4 workspace 4:IV
+bindsym $super+5 workspace 5:V
+bindsym $super+6 workspace 6:VI
+
+# move focused container to workspace
+bindsym $super+Shift+1 move container to workspace 1:I
+bindsym $super+Shift+2 move container to workspace 2:II
+bindsym $super+Shift+3 move container to workspace 3:III
+bindsym $super+Shift+4 move container to workspace 4:IV
+bindsym $super+Shift+5 move container to workspace 5:V
+bindsym $super+Shift+6 move container to workspace 6:VI
+
+# restart i3 inplace (preserves your layout/session, can be used to upgrade i3)
+bindsym $super+BackSpace exec "i3-msg restart"
+
+
+# power menu
+bindsym $super+Shift+q exec --no-startup-id "$HOME/.config/i3/powermenu.sh"
+
+# scratchpad - move focused window to scratchpad
+bindsym $super+Shift+m move scratchpad
+
+# scratchpad - show/hide scratchpad window
+bindsym $super+m [class="^.*"] scratchpad show
+
+# resize window (you can also use the mouse for that)
+mode "resize" {
+	bindsym h resize shrink width 5 px or 5 ppt
+	bindsym j resize grow height 5 px or 5 ppt
+	bindsym k resize shrink height 5 px or 5 ppt
+	bindsym l resize grow width 5 px or 5 ppt
+	bindsym Return mode "default"
+	}
+bindsym $super+r mode "resize"
+
+# panel
+bar {
+	status_command i3blocks
+	position top
+	workspace_min_width 24
+	padding 2px 8px 2px 8px
+	strip_workspace_numbers yes
+
+	colors {
+	background $bg
+	statusline $status_fg
+	separator  $s_bg
+
+	# colour of border, background, and text
+	focused_workspace  $s_bg $s_bg $M_white
+	active_workspace   $bg   $bg   $fg
+	inactive_workspace $bg   $bg   $M_comment
+	urgent_workspace   $bg   $M_red $M_white
+	}
+}
+
+# colour of border, background, text, indicator, and child_border
+client.focused          $M_blue $M_blue $M_white $M_magenta $M_blue
+client.focused_inactive $s_bg   $s_bg   $s_fg   $s_bg   $s_bg
+client.unfocused        $bg     $bg     $fg     $bg     $bg
+client.urgent           $M_red  $M_red  $M_white $M_red  $M_red
+client.placeholder      $bg     $bg     $fg     $bg     $bg
+client.background       $bg
+
+# window rules, you can find the window class using xprop
+for_window [class=Eog|Sxiv|feh|mpv|Vlc|File-roller|Xarchiver] floating enable
+for_window [class=Eog|Sxiv|feh|mpv|Vlc|File-roller|Xarchiver] focus
+for_window [class="gnome-calculator"] floating enable
+for_window [class="gnome-calculator"] focus
+for_window [class="gnome-calculator"] resize set 400 600
+for_window [class="gnome-calculator"] move position center
+for_window [title="cmus"] floating enable
+for_window [title="cmus"] resize set 800 400
+for_window [title="cmus"] move position center
+for_window [title="Extension: \(Bitwarden Password Manager\) - Bitwarden — LibreWolf"] floating enable
+for_window [title="Extension: \(Bitwarden Password Manager\) - Bitwarden — LibreWolf"] resize set 800 600
+for_window [title="Extension: \(Bitwarden Password Manager\) - Bitwarden — LibreWolf"] move position center
+for_window [class=".*"] border pixel 8
+hide_edge_borders smart
+gaps inner 12
+smart_gaps on

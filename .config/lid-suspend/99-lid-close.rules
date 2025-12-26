@@ -1,0 +1,1 @@
+ACTION=="remove", SUBSYSTEM=="power_supply", ATTR{type}=="Battery", RUN+="/usr/local/bin/lid-suspend-lock.sh"
